@@ -4,6 +4,7 @@ import { isolatedDeclaration } from "oxc-transform";
 
 function getDtsBunPlugin(): BunPlugin {
   const wroteTrack = new Set<string>();
+
   return {
     name: "oxc-transform-dts",
     setup(builder) {
@@ -21,6 +22,7 @@ function getDtsBunPlugin(): BunPlugin {
               code.code,
             );
           }
+
           return undefined;
         });
       }
@@ -34,27 +36,27 @@ async function build() {
   // Build ESM
   await Bun.build({
     entrypoints: ["src/index.ts"],
-    root: "src",
-    outdir: "dist",
-    target: "node",
     format: "esm",
-    naming: "[dir]/[name].mjs",
-    plugins: [getDtsBunPlugin()],
     minify: process.env.NODE_ENV === "production",
+    naming: "[dir]/[name].mjs",
+    outdir: "dist",
+    plugins: [getDtsBunPlugin()],
+    root: "src",
     sourcemap: process.env.NODE_ENV === "development" ? "external" : "none",
+    target: "node",
   });
 
   // Build CJS
   await Bun.build({
     entrypoints: ["src/index.ts"],
-    root: "src",
-    outdir: "dist",
-    target: "node",
     format: "cjs",
-    naming: "[dir]/[name].js",
-    plugins: [getDtsBunPlugin()],
     minify: process.env.NODE_ENV === "production",
+    naming: "[dir]/[name].js",
+    outdir: "dist",
+    plugins: [getDtsBunPlugin()],
+    root: "src",
     sourcemap: process.env.NODE_ENV === "development" ? "external" : "none",
+    target: "node",
   });
 }
 

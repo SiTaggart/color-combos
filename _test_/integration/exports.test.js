@@ -5,6 +5,6 @@ describe("Package Exports", () => {
     // Test the main export resolves to ESM
     const module = await import("../../dist/index.mjs");
     expect(module.default).toBeDefined();
-    expect(typeof module.default).toBe("function");
+    expect(module.default).toBeInstanceOf(Function);
   });
 });

@@ -3,10 +3,12 @@ import ColorCombos from "..";
 
 describe("ColorCombos", (): void => {
   const mockColorArray = ["white", "red"];
+
   const mockColorObject = {
-    white: "white",
     red: "red",
+    white: "white",
   };
+
   const mockThresholdColors = ["#FFFFFF", "#1276CE", "#A6A6A6", "#12CE54"];
   const mockRGB = ["rgb(255,255,255)", "rgb(0,25,255)"];
   const mockRGBa = ["rgb(255,255,255)", "rgba(0,25,255, 0.4)"];
@@ -20,13 +22,12 @@ describe("ColorCombos", (): void => {
           {
             accessibility: {
               aa: false,
-              aaLarge: true,
               aaa: false,
               aaaLarge: false,
+              aaLarge: true,
             },
             apca: {
-              lc: -69.620_962_879_648_45,
-              polarity: "light-on-dark",
+              lc: -69.62096287964845,
               minimumFontSize: {
                 100: 64,
                 200: 44,
@@ -38,17 +39,18 @@ describe("ColorCombos", (): void => {
                 800: 16,
                 900: 18,
               },
+              polarity: "light-on-dark",
               readability: {
-                fluentText: { thresholdLc: 90, meets: false },
-                bodyText: { thresholdLc: 75, meets: false },
-                contentText: { thresholdLc: 60, meets: true },
-                largeText: { thresholdLc: 45, meets: true },
-                minimumText: { thresholdLc: 30, meets: true },
-                nonText: { thresholdLc: 15, meets: true },
+                bodyText: { meets: false, thresholdLc: 75 },
+                contentText: { meets: true, thresholdLc: 60 },
+                fluentText: { meets: false, thresholdLc: 90 },
+                largeText: { meets: true, thresholdLc: 45 },
+                minimumText: { meets: true, thresholdLc: 30 },
+                nonText: { meets: true, thresholdLc: 15 },
               },
             },
             color: [255, 0, 0],
-            contrast: 3.998_476_770_753_998_5,
+            contrast: 3.9984767707539985,
             hex: "#FF0000",
             model: "rgb",
             valpha: 1,
@@ -64,13 +66,12 @@ describe("ColorCombos", (): void => {
           {
             accessibility: {
               aa: false,
-              aaLarge: true,
               aaa: false,
               aaaLarge: false,
+              aaLarge: true,
             },
             apca: {
-              lc: 64.126_215_381_791_67,
-              polarity: "dark-on-light",
+              lc: 64.12621538179167,
               minimumFontSize: {
                 100: 69,
                 200: 46,
@@ -82,17 +83,18 @@ describe("ColorCombos", (): void => {
                 800: 16,
                 900: 18,
               },
+              polarity: "dark-on-light",
               readability: {
-                fluentText: { thresholdLc: 90, meets: false },
-                bodyText: { thresholdLc: 75, meets: false },
-                contentText: { thresholdLc: 60, meets: true },
-                largeText: { thresholdLc: 45, meets: true },
-                minimumText: { thresholdLc: 30, meets: true },
-                nonText: { thresholdLc: 15, meets: true },
+                bodyText: { meets: false, thresholdLc: 75 },
+                contentText: { meets: true, thresholdLc: 60 },
+                fluentText: { meets: false, thresholdLc: 90 },
+                largeText: { meets: true, thresholdLc: 45 },
+                minimumText: { meets: true, thresholdLc: 30 },
+                nonText: { meets: true, thresholdLc: 15 },
               },
             },
             color: [255, 255, 255],
-            contrast: 3.998_476_770_753_998_5,
+            contrast: 3.9984767707539985,
             hex: "#FFFFFF",
             model: "rgb",
             valpha: 1,
@@ -108,62 +110,17 @@ describe("ColorCombos", (): void => {
   it("should return some color combos from an object of colors", (): void => {
     expect(ColorCombos(mockColorObject)).toEqual([
       {
-        color: [255, 255, 255],
-        combinations: [
-          {
-            accessibility: {
-              aa: false,
-              aaLarge: true,
-              aaa: false,
-              aaaLarge: false,
-            },
-            apca: {
-              lc: -69.620_962_879_648_45,
-              polarity: "light-on-dark",
-              minimumFontSize: {
-                100: 64,
-                200: 44,
-                300: 28,
-                400: 19.75,
-                500: 18.5,
-                600: 16.5,
-                700: 15,
-                800: 16,
-                900: 18,
-              },
-              readability: {
-                fluentText: { thresholdLc: 90, meets: false },
-                bodyText: { thresholdLc: 75, meets: false },
-                contentText: { thresholdLc: 60, meets: true },
-                largeText: { thresholdLc: 45, meets: true },
-                minimumText: { thresholdLc: 30, meets: true },
-                nonText: { thresholdLc: 15, meets: true },
-              },
-            },
-            color: [255, 0, 0],
-            contrast: 3.998_476_770_753_998_5,
-            hex: "#FF0000",
-            model: "rgb",
-            valpha: 1,
-          },
-        ],
-        hex: "#FFFFFF",
-        model: "rgb",
-        valpha: 1,
-      },
-      {
         color: [255, 0, 0],
         combinations: [
           {
             accessibility: {
               aa: false,
-              aaLarge: true,
               aaa: false,
               aaaLarge: false,
+              aaLarge: true,
             },
             apca: {
-              lc: 64.126_215_381_791_67,
-              polarity: "dark-on-light",
+              lc: 64.12621538179167,
               minimumFontSize: {
                 100: 69,
                 200: 46,
@@ -175,23 +132,68 @@ describe("ColorCombos", (): void => {
                 800: 16,
                 900: 18,
               },
+              polarity: "dark-on-light",
               readability: {
-                fluentText: { thresholdLc: 90, meets: false },
-                bodyText: { thresholdLc: 75, meets: false },
-                contentText: { thresholdLc: 60, meets: true },
-                largeText: { thresholdLc: 45, meets: true },
-                minimumText: { thresholdLc: 30, meets: true },
-                nonText: { thresholdLc: 15, meets: true },
+                bodyText: { meets: false, thresholdLc: 75 },
+                contentText: { meets: true, thresholdLc: 60 },
+                fluentText: { meets: false, thresholdLc: 90 },
+                largeText: { meets: true, thresholdLc: 45 },
+                minimumText: { meets: true, thresholdLc: 30 },
+                nonText: { meets: true, thresholdLc: 15 },
               },
             },
             color: [255, 255, 255],
-            contrast: 3.998_476_770_753_998_5,
+            contrast: 3.9984767707539985,
             hex: "#FFFFFF",
             model: "rgb",
             valpha: 1,
           },
         ],
         hex: "#FF0000",
+        model: "rgb",
+        valpha: 1,
+      },
+      {
+        color: [255, 255, 255],
+        combinations: [
+          {
+            accessibility: {
+              aa: false,
+              aaa: false,
+              aaaLarge: false,
+              aaLarge: true,
+            },
+            apca: {
+              lc: -69.62096287964845,
+              minimumFontSize: {
+                100: 64,
+                200: 44,
+                300: 28,
+                400: 19.75,
+                500: 18.5,
+                600: 16.5,
+                700: 15,
+                800: 16,
+                900: 18,
+              },
+              polarity: "light-on-dark",
+              readability: {
+                bodyText: { meets: false, thresholdLc: 75 },
+                contentText: { meets: true, thresholdLc: 60 },
+                fluentText: { meets: false, thresholdLc: 90 },
+                largeText: { meets: true, thresholdLc: 45 },
+                minimumText: { meets: true, thresholdLc: 30 },
+                nonText: { meets: true, thresholdLc: 15 },
+              },
+            },
+            color: [255, 0, 0],
+            contrast: 3.9984767707539985,
+            hex: "#FF0000",
+            model: "rgb",
+            valpha: 1,
+          },
+        ],
+        hex: "#FFFFFF",
         model: "rgb",
         valpha: 1,
       },
@@ -210,51 +212,12 @@ describe("ColorCombos", (): void => {
           {
             accessibility: {
               aa: false,
-              aaLarge: true,
               aaa: false,
               aaaLarge: false,
-            },
-            apca: {
-              lc: -69.620_962_879_648_45,
-              polarity: "light-on-dark",
-              minimumFontSize: {
-                100: 64,
-                200: 44,
-                300: 28,
-                400: 19.75,
-                500: 18.5,
-                600: 16.5,
-                700: 15,
-                800: 16,
-                900: 18,
-              },
-              readability: {
-                fluentText: { thresholdLc: 90, meets: false },
-                bodyText: { thresholdLc: 75, meets: false },
-                contentText: { thresholdLc: 60, meets: true },
-                largeText: { thresholdLc: 45, meets: true },
-                minimumText: { thresholdLc: 30, meets: true },
-                nonText: { thresholdLc: 15, meets: true },
-              },
-            },
-            contrast: 3.998_476_770_753_998_5,
-            hex: "#FF0000",
-          },
-        ],
-        hex: "#FFFFFF",
-      },
-      {
-        combinations: [
-          {
-            accessibility: {
-              aa: false,
               aaLarge: true,
-              aaa: false,
-              aaaLarge: false,
             },
             apca: {
-              lc: 64.126_215_381_791_67,
-              polarity: "dark-on-light",
+              lc: 64.12621538179167,
               minimumFontSize: {
                 100: 69,
                 200: 46,
@@ -266,20 +229,59 @@ describe("ColorCombos", (): void => {
                 800: 16,
                 900: 18,
               },
+              polarity: "dark-on-light",
               readability: {
-                fluentText: { thresholdLc: 90, meets: false },
-                bodyText: { thresholdLc: 75, meets: false },
-                contentText: { thresholdLc: 60, meets: true },
-                largeText: { thresholdLc: 45, meets: true },
-                minimumText: { thresholdLc: 30, meets: true },
-                nonText: { thresholdLc: 15, meets: true },
+                bodyText: { meets: false, thresholdLc: 75 },
+                contentText: { meets: true, thresholdLc: 60 },
+                fluentText: { meets: false, thresholdLc: 90 },
+                largeText: { meets: true, thresholdLc: 45 },
+                minimumText: { meets: true, thresholdLc: 30 },
+                nonText: { meets: true, thresholdLc: 15 },
               },
             },
-            contrast: 3.998_476_770_753_998_5,
+            contrast: 3.9984767707539985,
             hex: "#FFFFFF",
           },
         ],
         hex: "#FF0000",
+      },
+      {
+        combinations: [
+          {
+            accessibility: {
+              aa: false,
+              aaa: false,
+              aaaLarge: false,
+              aaLarge: true,
+            },
+            apca: {
+              lc: -69.62096287964845,
+              minimumFontSize: {
+                100: 64,
+                200: 44,
+                300: 28,
+                400: 19.75,
+                500: 18.5,
+                600: 16.5,
+                700: 15,
+                800: 16,
+                900: 18,
+              },
+              polarity: "light-on-dark",
+              readability: {
+                bodyText: { meets: false, thresholdLc: 75 },
+                contentText: { meets: true, thresholdLc: 60 },
+                fluentText: { meets: false, thresholdLc: 90 },
+                largeText: { meets: true, thresholdLc: 45 },
+                minimumText: { meets: true, thresholdLc: 30 },
+                nonText: { meets: true, thresholdLc: 15 },
+              },
+            },
+            contrast: 3.9984767707539985,
+            hex: "#FF0000",
+          },
+        ],
+        hex: "#FFFFFF",
       },
     ]);
   });
@@ -291,13 +293,12 @@ describe("ColorCombos", (): void => {
           {
             accessibility: {
               aa: false,
-              aaLarge: true,
               aaa: false,
               aaaLarge: false,
+              aaLarge: true,
             },
             apca: {
-              lc: -69.620_962_879_648_45,
-              polarity: "light-on-dark",
+              lc: -69.62096287964845,
               minimumFontSize: {
                 100: 64,
                 200: 44,
@@ -309,16 +310,17 @@ describe("ColorCombos", (): void => {
                 800: 16,
                 900: 18,
               },
+              polarity: "light-on-dark",
               readability: {
-                fluentText: { thresholdLc: 90, meets: false },
-                bodyText: { thresholdLc: 75, meets: false },
-                contentText: { thresholdLc: 60, meets: true },
-                largeText: { thresholdLc: 45, meets: true },
-                minimumText: { thresholdLc: 30, meets: true },
-                nonText: { thresholdLc: 15, meets: true },
+                bodyText: { meets: false, thresholdLc: 75 },
+                contentText: { meets: true, thresholdLc: 60 },
+                fluentText: { meets: false, thresholdLc: 90 },
+                largeText: { meets: true, thresholdLc: 45 },
+                minimumText: { meets: true, thresholdLc: 30 },
+                nonText: { meets: true, thresholdLc: 15 },
               },
             },
-            contrast: 3.998_476_770_753_998_5,
+            contrast: 3.9984767707539985,
             hex: "#FF0000",
           },
         ],
@@ -329,13 +331,12 @@ describe("ColorCombos", (): void => {
           {
             accessibility: {
               aa: false,
-              aaLarge: true,
               aaa: false,
               aaaLarge: false,
+              aaLarge: true,
             },
             apca: {
-              lc: 64.126_215_381_791_67,
-              polarity: "dark-on-light",
+              lc: 64.12621538179167,
               minimumFontSize: {
                 100: 69,
                 200: 46,
@@ -347,16 +348,17 @@ describe("ColorCombos", (): void => {
                 800: 16,
                 900: 18,
               },
+              polarity: "dark-on-light",
               readability: {
-                fluentText: { thresholdLc: 90, meets: false },
-                bodyText: { thresholdLc: 75, meets: false },
-                contentText: { thresholdLc: 60, meets: true },
-                largeText: { thresholdLc: 45, meets: true },
-                minimumText: { thresholdLc: 30, meets: true },
-                nonText: { thresholdLc: 15, meets: true },
+                bodyText: { meets: false, thresholdLc: 75 },
+                contentText: { meets: true, thresholdLc: 60 },
+                fluentText: { meets: false, thresholdLc: 90 },
+                largeText: { meets: true, thresholdLc: 45 },
+                minimumText: { meets: true, thresholdLc: 30 },
+                nonText: { meets: true, thresholdLc: 15 },
               },
             },
-            contrast: 3.998_476_770_753_998_5,
+            contrast: 3.9984767707539985,
             hex: "#FFFFFF",
           },
         ],
@@ -372,13 +374,12 @@ describe("ColorCombos", (): void => {
           {
             accessibility: {
               aa: false,
-              aaLarge: true,
               aaa: false,
               aaaLarge: false,
+              aaLarge: true,
             },
             apca: {
-              lc: -69.620_962_879_648_45,
-              polarity: "light-on-dark",
+              lc: -69.62096287964845,
               minimumFontSize: {
                 100: 64,
                 200: 44,
@@ -390,28 +391,28 @@ describe("ColorCombos", (): void => {
                 800: 16,
                 900: 18,
               },
+              polarity: "light-on-dark",
               readability: {
-                fluentText: { thresholdLc: 90, meets: false },
-                bodyText: { thresholdLc: 75, meets: false },
-                contentText: { thresholdLc: 60, meets: true },
-                largeText: { thresholdLc: 45, meets: true },
-                minimumText: { thresholdLc: 30, meets: true },
-                nonText: { thresholdLc: 15, meets: true },
+                bodyText: { meets: false, thresholdLc: 75 },
+                contentText: { meets: true, thresholdLc: 60 },
+                fluentText: { meets: false, thresholdLc: 90 },
+                largeText: { meets: true, thresholdLc: 45 },
+                minimumText: { meets: true, thresholdLc: 30 },
+                nonText: { meets: true, thresholdLc: 15 },
               },
             },
-            contrast: 3.998_476_770_753_998_5,
+            contrast: 3.9984767707539985,
             hex: "#FF0000",
           },
           {
             accessibility: {
               aa: false,
-              aaLarge: false,
               aaa: false,
               aaaLarge: false,
+              aaLarge: false,
             },
             apca: {
               lc: 0,
-              polarity: "dark-on-light",
               minimumFontSize: {
                 100: "prohibited",
                 200: "prohibited",
@@ -423,13 +424,14 @@ describe("ColorCombos", (): void => {
                 800: "prohibited",
                 900: "prohibited",
               },
+              polarity: "dark-on-light",
               readability: {
-                fluentText: { thresholdLc: 90, meets: false },
-                bodyText: { thresholdLc: 75, meets: false },
-                contentText: { thresholdLc: 60, meets: false },
-                largeText: { thresholdLc: 45, meets: false },
-                minimumText: { thresholdLc: 30, meets: false },
-                nonText: { thresholdLc: 15, meets: false },
+                bodyText: { meets: false, thresholdLc: 75 },
+                contentText: { meets: false, thresholdLc: 60 },
+                fluentText: { meets: false, thresholdLc: 90 },
+                largeText: { meets: false, thresholdLc: 45 },
+                minimumText: { meets: false, thresholdLc: 30 },
+                nonText: { meets: false, thresholdLc: 15 },
               },
             },
             contrast: 1,
@@ -443,13 +445,12 @@ describe("ColorCombos", (): void => {
           {
             accessibility: {
               aa: false,
-              aaLarge: true,
               aaa: false,
               aaaLarge: false,
+              aaLarge: true,
             },
             apca: {
-              lc: 64.126_215_381_791_67,
-              polarity: "dark-on-light",
+              lc: 64.12621538179167,
               minimumFontSize: {
                 100: 69,
                 200: 46,
@@ -461,28 +462,28 @@ describe("ColorCombos", (): void => {
                 800: 16,
                 900: 18,
               },
+              polarity: "dark-on-light",
               readability: {
-                fluentText: { thresholdLc: 90, meets: false },
-                bodyText: { thresholdLc: 75, meets: false },
-                contentText: { thresholdLc: 60, meets: true },
-                largeText: { thresholdLc: 45, meets: true },
-                minimumText: { thresholdLc: 30, meets: true },
-                nonText: { thresholdLc: 15, meets: true },
+                bodyText: { meets: false, thresholdLc: 75 },
+                contentText: { meets: true, thresholdLc: 60 },
+                fluentText: { meets: false, thresholdLc: 90 },
+                largeText: { meets: true, thresholdLc: 45 },
+                minimumText: { meets: true, thresholdLc: 30 },
+                nonText: { meets: true, thresholdLc: 15 },
               },
             },
-            contrast: 3.998_476_770_753_998_5,
+            contrast: 3.9984767707539985,
             hex: "#FFFFFF",
           },
           {
             accessibility: {
               aa: false,
-              aaLarge: true,
               aaa: false,
               aaaLarge: false,
+              aaLarge: true,
             },
             apca: {
-              lc: 64.126_215_381_791_67,
-              polarity: "dark-on-light",
+              lc: 64.12621538179167,
               minimumFontSize: {
                 100: 69,
                 200: 46,
@@ -494,16 +495,17 @@ describe("ColorCombos", (): void => {
                 800: 16,
                 900: 18,
               },
+              polarity: "dark-on-light",
               readability: {
-                fluentText: { thresholdLc: 90, meets: false },
-                bodyText: { thresholdLc: 75, meets: false },
-                contentText: { thresholdLc: 60, meets: true },
-                largeText: { thresholdLc: 45, meets: true },
-                minimumText: { thresholdLc: 30, meets: true },
-                nonText: { thresholdLc: 15, meets: true },
+                bodyText: { meets: false, thresholdLc: 75 },
+                contentText: { meets: true, thresholdLc: 60 },
+                fluentText: { meets: false, thresholdLc: 90 },
+                largeText: { meets: true, thresholdLc: 45 },
+                minimumText: { meets: true, thresholdLc: 30 },
+                nonText: { meets: true, thresholdLc: 15 },
               },
             },
-            contrast: 3.998_476_770_753_998_5,
+            contrast: 3.9984767707539985,
             hex: "#FFFFFF",
           },
         ],
@@ -514,13 +516,12 @@ describe("ColorCombos", (): void => {
           {
             accessibility: {
               aa: false,
-              aaLarge: false,
               aaa: false,
               aaaLarge: false,
+              aaLarge: false,
             },
             apca: {
               lc: 0,
-              polarity: "dark-on-light",
               minimumFontSize: {
                 100: "prohibited",
                 200: "prohibited",
@@ -532,13 +533,14 @@ describe("ColorCombos", (): void => {
                 800: "prohibited",
                 900: "prohibited",
               },
+              polarity: "dark-on-light",
               readability: {
-                fluentText: { thresholdLc: 90, meets: false },
-                bodyText: { thresholdLc: 75, meets: false },
-                contentText: { thresholdLc: 60, meets: false },
-                largeText: { thresholdLc: 45, meets: false },
-                minimumText: { thresholdLc: 30, meets: false },
-                nonText: { thresholdLc: 15, meets: false },
+                bodyText: { meets: false, thresholdLc: 75 },
+                contentText: { meets: false, thresholdLc: 60 },
+                fluentText: { meets: false, thresholdLc: 90 },
+                largeText: { meets: false, thresholdLc: 45 },
+                minimumText: { meets: false, thresholdLc: 30 },
+                nonText: { meets: false, thresholdLc: 15 },
               },
             },
             contrast: 1,
@@ -547,13 +549,12 @@ describe("ColorCombos", (): void => {
           {
             accessibility: {
               aa: false,
-              aaLarge: true,
               aaa: false,
               aaaLarge: false,
+              aaLarge: true,
             },
             apca: {
-              lc: -69.620_962_879_648_45,
-              polarity: "light-on-dark",
+              lc: -69.62096287964845,
               minimumFontSize: {
                 100: 64,
                 200: 44,
@@ -565,16 +566,17 @@ describe("ColorCombos", (): void => {
                 800: 16,
                 900: 18,
               },
+              polarity: "light-on-dark",
               readability: {
-                fluentText: { thresholdLc: 90, meets: false },
-                bodyText: { thresholdLc: 75, meets: false },
-                contentText: { thresholdLc: 60, meets: true },
-                largeText: { thresholdLc: 45, meets: true },
-                minimumText: { thresholdLc: 30, meets: true },
-                nonText: { thresholdLc: 15, meets: true },
+                bodyText: { meets: false, thresholdLc: 75 },
+                contentText: { meets: true, thresholdLc: 60 },
+                fluentText: { meets: false, thresholdLc: 90 },
+                largeText: { meets: true, thresholdLc: 45 },
+                minimumText: { meets: true, thresholdLc: 30 },
+                nonText: { meets: true, thresholdLc: 15 },
               },
             },
-            contrast: 3.998_476_770_753_998_5,
+            contrast: 3.9984767707539985,
             hex: "#FF0000",
           },
         ],
@@ -590,13 +592,12 @@ describe("ColorCombos", (): void => {
           {
             accessibility: {
               aa: true,
-              aaLarge: true,
               aaa: false,
               aaaLarge: true,
+              aaLarge: true,
             },
             apca: {
-              lc: -77.206_163_603_585_89,
-              polarity: "light-on-dark",
+              lc: -77.20616360358589,
               minimumFontSize: {
                 100: 58,
                 200: 40,
@@ -608,16 +609,17 @@ describe("ColorCombos", (): void => {
                 800: 16,
                 900: 18,
               },
+              polarity: "light-on-dark",
               readability: {
-                fluentText: { thresholdLc: 90, meets: false },
-                bodyText: { thresholdLc: 75, meets: true },
-                contentText: { thresholdLc: 60, meets: true },
-                largeText: { thresholdLc: 45, meets: true },
-                minimumText: { thresholdLc: 30, meets: true },
-                nonText: { thresholdLc: 15, meets: true },
+                bodyText: { meets: true, thresholdLc: 75 },
+                contentText: { meets: true, thresholdLc: 60 },
+                fluentText: { meets: false, thresholdLc: 90 },
+                largeText: { meets: true, thresholdLc: 45 },
+                minimumText: { meets: true, thresholdLc: 30 },
+                nonText: { meets: true, thresholdLc: 15 },
               },
             },
-            contrast: 4.658_034_537_943_552,
+            contrast: 4.658034537943552,
             hex: "#1276CE",
           },
         ],
@@ -628,13 +630,12 @@ describe("ColorCombos", (): void => {
           {
             accessibility: {
               aa: true,
-              aaLarge: true,
               aaa: false,
               aaaLarge: true,
+              aaLarge: true,
             },
             apca: {
-              lc: 71.745_456_986_788_7,
-              polarity: "dark-on-light",
+              lc: 71.7454569867887,
               minimumFontSize: {
                 100: 63,
                 200: 43,
@@ -646,16 +647,17 @@ describe("ColorCombos", (): void => {
                 800: 16,
                 900: 18,
               },
+              polarity: "dark-on-light",
               readability: {
-                fluentText: { thresholdLc: 90, meets: false },
-                bodyText: { thresholdLc: 75, meets: false },
-                contentText: { thresholdLc: 60, meets: true },
-                largeText: { thresholdLc: 45, meets: true },
-                minimumText: { thresholdLc: 30, meets: true },
-                nonText: { thresholdLc: 15, meets: true },
+                bodyText: { meets: false, thresholdLc: 75 },
+                contentText: { meets: true, thresholdLc: 60 },
+                fluentText: { meets: false, thresholdLc: 90 },
+                largeText: { meets: true, thresholdLc: 45 },
+                minimumText: { meets: true, thresholdLc: 30 },
+                nonText: { meets: true, thresholdLc: 15 },
               },
             },
-            contrast: 4.658_034_537_943_552,
+            contrast: 4.658034537943552,
             hex: "#FFFFFF",
           },
         ],
@@ -673,13 +675,12 @@ describe("ColorCombos", (): void => {
           {
             accessibility: {
               aa: true,
-              aaLarge: true,
               aaa: true,
               aaaLarge: true,
+              aaLarge: true,
             },
             apca: {
-              lc: -90.151_482_995_425_85,
-              polarity: "light-on-dark",
+              lc: -90.15148299542585,
               minimumFontSize: {
                 100: 48,
                 200: 32,
@@ -691,16 +692,17 @@ describe("ColorCombos", (): void => {
                 800: 16,
                 900: 18,
               },
+              polarity: "light-on-dark",
               readability: {
-                fluentText: { thresholdLc: 90, meets: true },
-                bodyText: { thresholdLc: 75, meets: true },
-                contentText: { thresholdLc: 60, meets: true },
-                largeText: { thresholdLc: 45, meets: true },
-                minimumText: { thresholdLc: 30, meets: true },
-                nonText: { thresholdLc: 15, meets: true },
+                bodyText: { meets: true, thresholdLc: 75 },
+                contentText: { meets: true, thresholdLc: 60 },
+                fluentText: { meets: true, thresholdLc: 90 },
+                largeText: { meets: true, thresholdLc: 45 },
+                minimumText: { meets: true, thresholdLc: 30 },
+                nonText: { meets: true, thresholdLc: 15 },
               },
             },
-            contrast: 8.129_916_711_550_36,
+            contrast: 8.12991671155036,
             hex: "#0019FF",
           },
         ],
@@ -711,13 +713,12 @@ describe("ColorCombos", (): void => {
           {
             accessibility: {
               aa: true,
-              aaLarge: true,
               aaa: true,
               aaaLarge: true,
+              aaLarge: true,
             },
             apca: {
-              lc: 85.278_874_035_337_82,
-              polarity: "dark-on-light",
+              lc: 85.27887403533782,
               minimumFontSize: {
                 100: 52,
                 200: 34,
@@ -729,16 +730,17 @@ describe("ColorCombos", (): void => {
                 800: 16,
                 900: 18,
               },
+              polarity: "dark-on-light",
               readability: {
-                fluentText: { thresholdLc: 90, meets: false },
-                bodyText: { thresholdLc: 75, meets: true },
-                contentText: { thresholdLc: 60, meets: true },
-                largeText: { thresholdLc: 45, meets: true },
-                minimumText: { thresholdLc: 30, meets: true },
-                nonText: { thresholdLc: 15, meets: true },
+                bodyText: { meets: true, thresholdLc: 75 },
+                contentText: { meets: true, thresholdLc: 60 },
+                fluentText: { meets: false, thresholdLc: 90 },
+                largeText: { meets: true, thresholdLc: 45 },
+                minimumText: { meets: true, thresholdLc: 30 },
+                nonText: { meets: true, thresholdLc: 15 },
               },
             },
-            contrast: 8.129_916_711_550_36,
+            contrast: 8.12991671155036,
             hex: "#FFFFFF",
           },
         ],
@@ -754,13 +756,12 @@ describe("ColorCombos", (): void => {
           {
             accessibility: {
               aa: true,
-              aaLarge: true,
               aaa: true,
               aaaLarge: true,
+              aaLarge: true,
             },
             apca: {
-              lc: -90.151_482_995_425_85,
-              polarity: "light-on-dark",
+              lc: -90.15148299542585,
               minimumFontSize: {
                 100: 48,
                 200: 32,
@@ -772,16 +773,17 @@ describe("ColorCombos", (): void => {
                 800: 16,
                 900: 18,
               },
+              polarity: "light-on-dark",
               readability: {
-                fluentText: { thresholdLc: 90, meets: true },
-                bodyText: { thresholdLc: 75, meets: true },
-                contentText: { thresholdLc: 60, meets: true },
-                largeText: { thresholdLc: 45, meets: true },
-                minimumText: { thresholdLc: 30, meets: true },
-                nonText: { thresholdLc: 15, meets: true },
+                bodyText: { meets: true, thresholdLc: 75 },
+                contentText: { meets: true, thresholdLc: 60 },
+                fluentText: { meets: true, thresholdLc: 90 },
+                largeText: { meets: true, thresholdLc: 45 },
+                minimumText: { meets: true, thresholdLc: 30 },
+                nonText: { meets: true, thresholdLc: 15 },
               },
             },
-            contrast: 8.129_916_711_550_36,
+            contrast: 8.12991671155036,
             hex: "#0019FF",
           },
         ],
@@ -792,13 +794,12 @@ describe("ColorCombos", (): void => {
           {
             accessibility: {
               aa: true,
-              aaLarge: true,
               aaa: true,
               aaaLarge: true,
+              aaLarge: true,
             },
             apca: {
-              lc: 85.278_874_035_337_82,
-              polarity: "dark-on-light",
+              lc: 85.27887403533782,
               minimumFontSize: {
                 100: 52,
                 200: 34,
@@ -810,16 +811,17 @@ describe("ColorCombos", (): void => {
                 800: 16,
                 900: 18,
               },
+              polarity: "dark-on-light",
               readability: {
-                fluentText: { thresholdLc: 90, meets: false },
-                bodyText: { thresholdLc: 75, meets: true },
-                contentText: { thresholdLc: 60, meets: true },
-                largeText: { thresholdLc: 45, meets: true },
-                minimumText: { thresholdLc: 30, meets: true },
-                nonText: { thresholdLc: 15, meets: true },
+                bodyText: { meets: true, thresholdLc: 75 },
+                contentText: { meets: true, thresholdLc: 60 },
+                fluentText: { meets: false, thresholdLc: 90 },
+                largeText: { meets: true, thresholdLc: 45 },
+                minimumText: { meets: true, thresholdLc: 30 },
+                nonText: { meets: true, thresholdLc: 15 },
               },
             },
-            contrast: 8.129_916_711_550_36,
+            contrast: 8.12991671155036,
             hex: "#FFFFFF",
           },
         ],
@@ -835,13 +837,12 @@ describe("ColorCombos", (): void => {
           {
             accessibility: {
               aa: true,
-              aaLarge: true,
               aaa: false,
               aaaLarge: true,
+              aaLarge: true,
             },
             apca: {
-              lc: -65.147_511_775_050_09,
-              polarity: "light-on-dark",
+              lc: -65.14751177505009,
               minimumFontSize: {
                 100: 68,
                 200: 46,
@@ -853,16 +854,17 @@ describe("ColorCombos", (): void => {
                 800: 16,
                 900: 18,
               },
+              polarity: "light-on-dark",
               readability: {
-                fluentText: { thresholdLc: 90, meets: false },
-                bodyText: { thresholdLc: 75, meets: false },
-                contentText: { thresholdLc: 60, meets: true },
-                largeText: { thresholdLc: 45, meets: true },
-                minimumText: { thresholdLc: 30, meets: true },
-                nonText: { thresholdLc: 15, meets: true },
+                bodyText: { meets: false, thresholdLc: 75 },
+                contentText: { meets: true, thresholdLc: 60 },
+                fluentText: { meets: false, thresholdLc: 90 },
+                largeText: { meets: true, thresholdLc: 45 },
+                minimumText: { meets: true, thresholdLc: 30 },
+                nonText: { meets: true, thresholdLc: 15 },
               },
             },
-            contrast: 4.739_544_356_484_656,
+            contrast: 4.739544356484656,
             hex: "#C2160A",
           },
         ],
@@ -873,13 +875,12 @@ describe("ColorCombos", (): void => {
           {
             accessibility: {
               aa: true,
-              aaLarge: true,
               aaa: false,
               aaaLarge: true,
+              aaLarge: true,
             },
             apca: {
-              lc: 61.546_709_853_263_27,
-              polarity: "dark-on-light",
+              lc: 61.54670985326327,
               minimumFontSize: {
                 100: 71,
                 200: 47,
@@ -891,16 +892,17 @@ describe("ColorCombos", (): void => {
                 800: 16,
                 900: 18,
               },
+              polarity: "dark-on-light",
               readability: {
-                fluentText: { thresholdLc: 90, meets: false },
-                bodyText: { thresholdLc: 75, meets: false },
-                contentText: { thresholdLc: 60, meets: true },
-                largeText: { thresholdLc: 45, meets: true },
-                minimumText: { thresholdLc: 30, meets: true },
-                nonText: { thresholdLc: 15, meets: true },
+                bodyText: { meets: false, thresholdLc: 75 },
+                contentText: { meets: true, thresholdLc: 60 },
+                fluentText: { meets: false, thresholdLc: 90 },
+                largeText: { meets: true, thresholdLc: 45 },
+                minimumText: { meets: true, thresholdLc: 30 },
+                nonText: { meets: true, thresholdLc: 15 },
               },
             },
-            contrast: 4.739_544_356_484_656,
+            contrast: 4.739544356484656,
             hex: "#8BF9A4",
           },
         ],
@@ -911,10 +913,12 @@ describe("ColorCombos", (): void => {
 
   it("should include fontRequirement when fontSize and fontWeight are provided", (): void => {
     const result = ColorCombos(["white", "red"], {
-      compact: true,
       apca: { fontSize: 16, fontWeight: 400 },
+      compact: true,
     });
+
     expect(result).not.toBe(false);
+
     if (result) {
       const combo1 = result[0]?.combinations[0];
       const combo2 = result[1]?.combinations[0];
@@ -923,8 +927,8 @@ describe("ColorCombos", (): void => {
       expect(combo1?.apca?.fontRequirement).toEqual({
         fontSize: 16,
         fontWeight: 400,
-        minimumFontSize: 19.75,
         meetsRequirement: false,
+        minimumFontSize: 19.75,
       });
 
       // red on white: Lc 64.12, min font size at 400 is 22.5
@@ -932,18 +936,20 @@ describe("ColorCombos", (): void => {
       expect(combo2?.apca?.fontRequirement).toEqual({
         fontSize: 16,
         fontWeight: 400,
-        minimumFontSize: 22.5,
         meetsRequirement: false,
+        minimumFontSize: 22.5,
       });
     }
   });
 
   it("should return meetsRequirement true when font size meets minimum", (): void => {
     const result = ColorCombos(["white", "red"], {
-      compact: true,
       apca: { fontSize: 24, fontWeight: 400 },
+      compact: true,
     });
+
     expect(result).not.toBe(false);
+
     if (result) {
       const combo1 = result[0]?.combinations[0];
       const combo2 = result[1]?.combinations[0];
@@ -957,10 +963,12 @@ describe("ColorCombos", (): void => {
   it("should return meetsRequirement false when contrast is too low", (): void => {
     // Two very similar colors with low contrast
     const result = ColorCombos(["#808080", "#909090"], {
-      compact: true,
       apca: { fontSize: 48, fontWeight: 400 },
+      compact: true,
     });
+
     expect(result).not.toBe(false);
+
     if (result) {
       const combo1 = result[0]?.combinations[0];
       // Low contrast should return 'prohibited' for minimum font size
