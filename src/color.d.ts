@@ -1,5 +1,7 @@
+import "color";
+
 declare module "color" {
-  interface Color {
+  interface ColorInstance {
     color: Array<number>;
     model: string;
     valpha: number;
