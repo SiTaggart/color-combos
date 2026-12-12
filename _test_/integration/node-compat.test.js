@@ -1,11 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { createRequire } from "node:module";
-import { dirname } from "node:path";
-import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
-const Filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(Filename);
 
 describe("Node.js Compatibility", () => {
   it("should work with CommonJS require", () => {
@@ -38,6 +34,7 @@ describe("Node.js Compatibility", () => {
 
   it("should handle various color formats consistently between builds", () => {
     const ColorCombosCJS = require("../../dist/index.js").default || require("../../dist/index.js");
+
     const testCases = [
       ["#FF0000", "#00FF00"],
       ["rgb(255, 0, 0)", "rgb(0, 255, 0)"],

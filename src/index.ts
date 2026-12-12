@@ -2,24 +2,28 @@ import { calcAPCA, fontLookupAPCA } from "apca-w3";
 import Color from "color";
 import uniq from "lodash.uniq";
 
-interface ComboColor {
-  color: number[];
-  model: string;
-  valpha: number;
-  hex: () => string;
-  contrast: (color: ComboColor) => number;
+type ParsedColor = ReturnType<typeof Color>;
+
+function isColorRecord(
+  value: Array<string> | { [name: string]: string },
+): value is { [name: string]: string } {
+  return typeof value === "object" && !Array.isArray(value);
+}
+
+function isPxSize(value: string | number | undefined): value is number {
+  return typeof value === "number";
 }
 
 export interface Accessibility {
   aa: boolean;
-  aaLarge: boolean;
   aaa: boolean;
   aaaLarge: boolean;
+  aaLarge: boolean;
 }
 
 export interface ApcaEvaluation {
-  thresholdLc: number;
   meets: boolean;
+  thresholdLc: number;
 }
 
 export type FontWeight = 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900;
@@ -44,19 +48,19 @@ export interface ApcaOptions {
 export interface FontRequirement {
   fontSize: number;
   fontWeight: FontWeight;
-  minimumFontSize: number | "prohibited";
   meetsRequirement: boolean;
+  minimumFontSize: number | "prohibited";
 }
 
 export interface ApcaAccessibility {
-  lc: number;
-  polarity: "light-on-dark" | "dark-on-light";
-  minimumFontSize: MinimumFontSize;
   fontRequirement?: FontRequirement;
+  lc: number;
+  minimumFontSize: MinimumFontSize;
+  polarity: "light-on-dark" | "dark-on-light";
   readability: {
-    fluentText: ApcaEvaluation;
     bodyText: ApcaEvaluation;
     contentText: ApcaEvaluation;
+    fluentText: ApcaEvaluation;
     largeText: ApcaEvaluation;
     minimumText: ApcaEvaluation;
     nonText: ApcaEvaluation;
@@ -65,89 +69,77 @@ export interface ApcaAccessibility {
 
 export interface Combination {
   accessibility: Accessibility;
-  color?: number[];
+  apca?: ApcaAccessibility;
+  color?: Array<number>;
   contrast: number;
   hex: string;
   model?: string;
   valpha?: number;
-  apca?: ApcaAccessibility;
 }
 
 export interface ColorCombo {
-  color?: number[];
-  combinations: Combination[];
+  color?: Array<number>;
+  combinations: Array<Combination>;
   hex: string;
   model?: string;
   valpha?: number;
 }
 
 interface Options {
-  threshold?: number;
-  compact?: boolean;
-  uniq?: boolean;
   apca?: ApcaOptions;
+  compact?: boolean;
+  threshold?: number;
+  uniq?: boolean;
 }
 
 const ColorCombos = (
-  colors: string[] | { [name: string]: string },
+  colors: Array<string> | { [name: string]: string },
   options: Options = {},
-): ColorCombo[] | false => {
-  let arr: ComboColor[] = [];
-  let results: ColorCombo[] = [];
+): Array<ColorCombo> | false => {
+  let arr: Array<ParsedColor> = [];
+  let results: Array<ColorCombo> = [];
 
-  const MINIMUMS: {
-    aa: number;
-    aaLarge: number;
-    aaa: number;
-    aaaLarge: number;
-  } = {
+  const MINIMUMS = {
     aa: 4.5,
-    aaLarge: 3,
     aaa: 7,
     aaaLarge: 4.5,
+    aaLarge: 3,
   };
 
   const DEFAULT_OPTIONS: Options = {
-    threshold: 0,
     compact: false,
+    threshold: 0,
     uniq: true,
   };
 
   const combinedOptions = Object.assign<Options, Options>(DEFAULT_OPTIONS, options);
 
   if (Array.isArray(colors)) {
-    let uniqueColors = colors;
-    if (combinedOptions.uniq) {
-      uniqueColors = uniq(colors);
-    }
+    const uniqueColors = combinedOptions.uniq ? uniq(colors) : colors;
 
-    if (uniqueColors !== undefined) {
-      arr = uniqueColors.map((color) => Color(color) as unknown as ComboColor);
-    }
-  } else if (typeof colors === "object") {
-    arr = Object.keys(colors).map((key) => Color(colors[key]) as unknown as ComboColor);
+    arr = uniqueColors.map((color) => Color(color));
+  } else if (isColorRecord(colors)) {
+    arr = Object.values(colors).map((value) => Color(value));
 
     if (combinedOptions.uniq) {
       arr = uniq(arr);
     }
   } else {
-    // Preserve existing behavior for invalid inputs in pre-existing integrations.
-    console.error("Must provide an array or object");
     return false;
   }
 
   results = arr.map((color): ColorCombo => {
     const result: ColorCombo = combinedOptions.compact
       ? {
-          hex: "",
           combinations: [],
+          hex: "",
         }
       : {
           color: color.color,
+          combinations: [],
+          hex: "",
           model: color.model,
           valpha: color.valpha,
-          hex: "",
-          combinations: [],
         };
 
     result.hex = color.hex();
@@ -158,6 +150,7 @@ const ColorCombos = (
         if (combinedOptions.threshold !== undefined) {
           return color.contrast(bg) > combinedOptions.threshold;
         }
+
         return true;
       })
       .map((bg): Combination => {
@@ -165,101 +158,102 @@ const ColorCombos = (
           ? {
               accessibility: {
                 aa: false,
-                aaLarge: false,
                 aaa: false,
                 aaaLarge: false,
+                aaLarge: false,
               },
-              hex: "",
               contrast: 0,
+              hex: "",
             }
           : {
               accessibility: {
                 aa: false,
-                aaLarge: false,
                 aaa: false,
                 aaaLarge: false,
+                aaLarge: false,
               },
-              hex: "",
-              contrast: 0,
               color: bg.color,
+              contrast: 0,
+              hex: "",
               model: bg.model,
               valpha: bg.valpha,
             };
 
         combination = Object.assign(combination, {
-          hex: bg.hex(),
           contrast: color.contrast(bg),
+          hex: bg.hex(),
         });
 
         combination.accessibility = {
           aa: combination.contrast >= MINIMUMS.aa,
-          aaLarge: combination.contrast >= MINIMUMS.aaLarge,
           aaa: combination.contrast >= MINIMUMS.aaa,
           aaaLarge: combination.contrast >= MINIMUMS.aaaLarge,
+          aaLarge: combination.contrast >= MINIMUMS.aaLarge,
         };
 
-        const apcaLcRaw = calcAPCA(color.hex(), bg.hex());
-        if (typeof apcaLcRaw === "number") {
-          const apcaLc = apcaLcRaw;
-          const absLc = Math.abs(apcaLc);
+        const apcaLc = calcAPCA(color.hex(), bg.hex());
+        const absLc = Math.abs(apcaLc);
 
-          // Get font size lookup from APCA
-          // Returns: [lc, 100, 200, 300, 400, 500, 600, 700, 800, 900]
-          // APCA uses sentinel values: 999 = prohibited, 777 = non-text only
-          // Valid font sizes are always < 400px, so we use this as the threshold
-          const APCA_PROHIBITED_THRESHOLD = 400;
-          const fontLookup = fontLookupAPCA(apcaLc);
-          const parseSize = (val: string | number | undefined): number | "prohibited" => {
-            if (typeof val === "number" && val < APCA_PROHIBITED_THRESHOLD) {
-              return val;
-            }
-            return "prohibited";
-          };
+        // Returns: [lc, 100, 200, 300, 400, 500, 600, 700, 800, 900]
+        // APCA uses sentinel values: 999 = prohibited, 777 = non-text only
+        // Valid font sizes are always < 400px, so we use this as the threshold
+        const APCA_PROHIBITED_THRESHOLD = 400;
+        const fontLookup = fontLookupAPCA(apcaLc);
 
-          const minimumFontSize: MinimumFontSize = {
-            100: parseSize(fontLookup[1]),
-            200: parseSize(fontLookup[2]),
-            300: parseSize(fontLookup[3]),
-            400: parseSize(fontLookup[4]),
-            500: parseSize(fontLookup[5]),
-            600: parseSize(fontLookup[6]),
-            700: parseSize(fontLookup[7]),
-            800: parseSize(fontLookup[8]),
-            900: parseSize(fontLookup[9]),
-          };
-
-          const apca: ApcaAccessibility = {
-            lc: apcaLc,
-            polarity: apcaLc < 0 ? "light-on-dark" : "dark-on-light",
-            minimumFontSize,
-            readability: {
-              fluentText: { thresholdLc: 90, meets: absLc >= 90 },
-              bodyText: { thresholdLc: 75, meets: absLc >= 75 },
-              contentText: { thresholdLc: 60, meets: absLc >= 60 },
-              largeText: { thresholdLc: 45, meets: absLc >= 45 },
-              minimumText: { thresholdLc: 30, meets: absLc >= 30 },
-              nonText: { thresholdLc: 15, meets: absLc >= 15 },
-            },
-          };
-
-          // Add font requirement check if fontSize and fontWeight provided
-          if (
-            combinedOptions.apca?.fontSize &&
-            combinedOptions.apca?.fontWeight &&
-            Number.isFinite(combinedOptions.apca.fontSize)
-          ) {
-            const { fontSize, fontWeight } = combinedOptions.apca;
-            const minSize = minimumFontSize[fontWeight];
-            apca.fontRequirement = {
-              fontSize,
-              fontWeight,
-              minimumFontSize: minSize,
-              meetsRequirement: minSize !== "prohibited" && fontSize >= minSize,
-            };
+        const parseSize = (val: string | number | undefined): number | "prohibited" => {
+          if (isPxSize(val) && val < APCA_PROHIBITED_THRESHOLD) {
+            return val;
           }
 
-          combination.apca = apca;
+          return "prohibited";
+        };
+
+        const minimumFontSize: MinimumFontSize = {
+          100: parseSize(fontLookup[1]),
+          200: parseSize(fontLookup[2]),
+          300: parseSize(fontLookup[3]),
+          400: parseSize(fontLookup[4]),
+          500: parseSize(fontLookup[5]),
+          600: parseSize(fontLookup[6]),
+          700: parseSize(fontLookup[7]),
+          800: parseSize(fontLookup[8]),
+          900: parseSize(fontLookup[9]),
+        };
+
+        const apca: ApcaAccessibility = {
+          lc: apcaLc,
+          minimumFontSize,
+          polarity: apcaLc < 0 ? "light-on-dark" : "dark-on-light",
+          readability: {
+            bodyText: { meets: absLc >= 75, thresholdLc: 75 },
+            contentText: { meets: absLc >= 60, thresholdLc: 60 },
+            fluentText: { meets: absLc >= 90, thresholdLc: 90 },
+            largeText: { meets: absLc >= 45, thresholdLc: 45 },
+            minimumText: { meets: absLc >= 30, thresholdLc: 30 },
+            nonText: { meets: absLc >= 15, thresholdLc: 15 },
+          },
+        };
+
+        const apcaOptions = combinedOptions.apca;
+
+        if (
+          apcaOptions !== undefined &&
+          apcaOptions.fontSize &&
+          apcaOptions.fontWeight &&
+          Number.isFinite(apcaOptions.fontSize)
+        ) {
+          const { fontSize, fontWeight } = apcaOptions;
+          const minSize = minimumFontSize[fontWeight];
+
+          apca.fontRequirement = {
+            fontSize,
+            fontWeight,
+            meetsRequirement: minSize !== "prohibited" && fontSize >= minSize,
+            minimumFontSize: minSize,
+          };
         }
+
+        combination.apca = apca;
 
         return combination;
       });

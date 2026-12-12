@@ -1,14 +1,20 @@
 import { describe, expect, it } from "bun:test";
+import { createRequire } from "node:module";
 
-// Test CommonJS build
-const ColorCombos = require("../../dist/index.js").default || require("../../dist/index.js");
+const require = createRequire(import.meta.url);
+
+const imported = require("../../dist/index.js");
+
+const ColorCombos = imported.default;
 
 describe("ColorCombos CJS Integration", () => {
   const mockColorArray = ["white", "red"];
+
   const mockColorObject = {
-    white: "white",
     red: "red",
+    white: "white",
   };
+
   const mockThresholdColors = ["#FFFFFF", "#1276CE", "#A6A6A6", "#12CE54"];
   const mockRGB = ["rgb(255,255,255)", "rgb(0,25,255)"];
   const mockRGBa = ["rgb(255,255,255)", "rgba(0,25,255, 0.4)"];
@@ -25,8 +31,8 @@ describe("ColorCombos CJS Integration", () => {
   it("should return some color combos from an object of colors", () => {
     const result = ColorCombos(mockColorObject);
     expect(result).toHaveLength(2);
-    expect(result[0].hex).toBe("#FFFFFF");
-    expect(result[1].hex).toBe("#FF0000");
+    expect(result[0].hex).toBe("#FF0000");
+    expect(result[1].hex).toBe("#FFFFFF");
     expect(result[0].combinations[0].contrast).toBeCloseTo(3.998476770753998, 5);
   });
 
@@ -37,8 +43,8 @@ describe("ColorCombos CJS Integration", () => {
   it("should return a compact combo when passed compact option", () => {
     const result = ColorCombos(mockColorObject, { compact: true });
     expect(result).toHaveLength(2);
-    expect(result[0].hex).toBe("#FFFFFF");
-    expect(result[1].hex).toBe("#FF0000");
+    expect(result[0].hex).toBe("#FF0000");
+    expect(result[1].hex).toBe("#FFFFFF");
     // In compact mode, only hex and combinations are returned
     expect(result[0].color).toBeUndefined();
     expect(result[0].model).toBeUndefined();
@@ -57,6 +63,7 @@ describe("ColorCombos CJS Integration", () => {
       compact: true,
       uniq: false,
     });
+
     expect(result).toHaveLength(3);
     expect(result[0].hex).toBe("#FFFFFF");
     expect(result[1].hex).toBe("#FF0000");
@@ -68,6 +75,7 @@ describe("ColorCombos CJS Integration", () => {
       compact: true,
       threshold: 3.5,
     });
+
     expect(result).toHaveLength(4);
 
     // Only combinations meeting threshold should be included
@@ -126,7 +134,7 @@ describe("ColorCombos CJS Integration", () => {
 
     // APCA should be present
     expect(blackCombo.apca).toBeDefined();
-    expect(typeof blackCombo.apca.lc).toBe("number");
+    expect(Number.isFinite(blackCombo.apca.lc)).toBe(true);
     expect(blackCombo.apca.polarity).toBe("light-on-dark");
 
     // White on black should have high negative Lc (around -108)
@@ -158,8 +166,8 @@ describe("ColorCombos CJS Integration", () => {
 
     // minimumFontSize should be an object with font weights as keys
     expect(blackCombo.apca.minimumFontSize).toBeDefined();
-    expect(typeof blackCombo.apca.minimumFontSize[400]).toBe("number");
-    expect(typeof blackCombo.apca.minimumFontSize[700]).toBe("number");
+    expect(Number.isFinite(blackCombo.apca.minimumFontSize[400])).toBe(true);
+    expect(Number.isFinite(blackCombo.apca.minimumFontSize[700])).toBe(true);
 
     // For max contrast (white on black), all weights should have valid font sizes
     for (const weight of [100, 200, 300, 400, 500, 600, 700, 800, 900]) {
@@ -171,6 +179,7 @@ describe("ColorCombos CJS Integration", () => {
     const result = ColorCombos(["white", "black"], {
       apca: { fontSize: 16, fontWeight: 400 },
     });
+
     const whiteCombo = result.find((c) => c.hex === "#FFFFFF");
     const blackCombo = whiteCombo.combinations.find((c) => c.hex === "#000000");
 
@@ -178,8 +187,7 @@ describe("ColorCombos CJS Integration", () => {
     expect(blackCombo.apca.fontRequirement).toBeDefined();
     expect(blackCombo.apca.fontRequirement.fontSize).toBe(16);
     expect(blackCombo.apca.fontRequirement.fontWeight).toBe(400);
-    expect(typeof blackCombo.apca.fontRequirement.minimumFontSize).toBe("number");
-    expect(typeof blackCombo.apca.fontRequirement.meetsRequirement).toBe("boolean");
+    expect(Number.isFinite(blackCombo.apca.fontRequirement.minimumFontSize)).toBe(true);
 
     // 16px at 400 weight should meet requirements for max contrast
     expect(blackCombo.apca.fontRequirement.meetsRequirement).toBe(true);

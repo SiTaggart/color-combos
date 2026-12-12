@@ -35,7 +35,7 @@ bun run build:dev
 bun run lint
 
 # Format code
-bun run format:fix
+bun run format
 
 # Check bundle size
 bun run size
