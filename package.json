@@ -75,10 +75,10 @@
     "@types/color": "4.2.1",
     "@types/lodash": "4.17.28",
     "@types/lodash.uniq": "4.5.9",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "husky": "9.1.7",
-    "oxc-transform": "0.161.0",
-    "oxfmt": "0.80.0",
+    "oxc-transform": "0.162.0",
+    "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
     "precise-commits": "1.0.2",
@@ -103,7 +103,7 @@
   ],
   "engines": {
     "bun": "1.4.5",
-    "node": "26.14.0"
+    "node": "26.15.0"
   },
   "packageManager": "bun@1.4.5",
   "entry": "src/index.ts"
