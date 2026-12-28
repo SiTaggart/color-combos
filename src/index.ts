@@ -97,7 +97,6 @@ const ColorCombos = (
   options: Options = {},
 ): Array<ColorCombo> | false => {
   let arr: Array<ParsedColor> = [];
-  let results: Array<ColorCombo> = [];
 
   const MINIMUMS = {
     aa: 4.5,
@@ -128,7 +127,7 @@ const ColorCombos = (
     return false;
   }
 
-  results = arr.map((color): ColorCombo => {
+  const results = arr.map((color): ColorCombo => {
     const result: ColorCombo = combinedOptions.compact
       ? {
           combinations: [],
