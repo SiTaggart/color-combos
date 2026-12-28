@@ -201,7 +201,7 @@ describe("ColorCombos", (): void => {
   });
 
   it("should return return false if not passed an array or object", (): void => {
-    // @ts-ignore
+    // @ts-expect-error ColorCombos rejects a bare string at runtime and in types.
     expect(ColorCombos("#ddd")).toEqual(false);
   });
 
